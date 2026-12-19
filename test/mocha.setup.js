@@ -11,16 +11,3 @@ process.env.TS_NODE_FILES = 'TRUE';
 process.on('unhandledRejection', (e) => {
 	throw e;
 });
-
-// enable the should interface with sinon
-// and load chai-as-promised and sinon-chai by default
-const sinonChaiModule = require('sinon-chai');
-const chaiAsPromisedModule = require('chai-as-promised');
-const { should, use } = require('chai');
-
-const sinonChai = sinonChaiModule.default ?? sinonChaiModule;
-const chaiAsPromised = chaiAsPromisedModule.default ?? chaiAsPromisedModule;
-
-should();
-use(sinonChai);
-use(chaiAsPromised);

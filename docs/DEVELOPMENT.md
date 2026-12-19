@@ -134,7 +134,7 @@ npm run build
 Individual commands:
 
 ```bash
-npm run test:ts
+npm run test:unit
 npm run test:package
 npm run test:integration
 npm run build:ts
