@@ -12,9 +12,8 @@ updates:
       cronjob: '13 3 3 * *'
     open-pull-requests-limit: 35
     versioning-strategy: 'increase'
-    # npm workspaces: the root updates src-widgets/package.json together with the shared package-lock.json.
-    # A separate entry for src-widgets would change its package.json without the lock file, and npm ci fails.
-    directory: '/'
+    directories: 
+      - '**/*'
     cooldown:
       default-days: 7
     ignore:
@@ -29,3 +28,5 @@ updates:
       timezone: 'Europe/Berlin'
       cronjob: '13 3 3 * *'
     open-pull-requests-limit: 15
+    cooldown:
+      default-days: 7
