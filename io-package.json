@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "tractive-gps",
-    "version": "4.0.1",
+    "version": "4.1.0",
     "news": {
+      "4.1.0": {
+        "en": "Trackers without active subscription (NO_SUBSCRIPTION) no longer cause a warning on every poll (#418)\nTrackers in power saving mode no longer cause the warning \"invalid tracker hardware response\" every 15 minutes; the last known battery and hardware values are kept (#453)\nThe settings page uses the standard ioBroker configuration (JsonConfig) instead of an own React page\nThe adapter is installed from npm only; an installation from GitHub is no longer possible, because the repository no longer contains the built files",
+        "de": "Tracker ohne aktives Abo (NO_SUBSCRIPTION) erzeugen nicht mehr bei jeder Abfrage eine Warnung (#418)\nTracker im Energiesparmodus erzeugen nicht mehr alle 15 Minuten die Warnung \"invalid tracker hardware response\"; die letzten bekannten Akku- und Hardwarewerte bleiben erhalten (#453)\nDie Einstellungsseite nutzt die Standard-Konfiguration von ioBroker (JsonConfig) statt einer eigenen React-Seite\nDer Adapter wird nur noch über npm installiert; eine Installation von GitHub ist nicht mehr möglich, weil das Repository die gebauten Dateien nicht mehr enthält",
+        "ru": "Трекеры без активной подписки (NO_SUBSCRIPTION) больше не вызывают предупреждение при каждом опросе (#418)\nТрекеры в режиме энергосбережения больше не вызывают предупреждение \"invalid tracker hardware response\" каждые 15 минут; последние известные значения батареи и оборудования сохраняются (#453)\nСтраница настроек использует стандартную конфигурацию ioBroker (JsonConfig) вместо собственной страницы на React\nАдаптер устанавливается только из npm; установка с GitHub больше невозможна, так как репозиторий больше не содержит собранных файлов",
+        "pt": "Rastreadores sem assinatura ativa (NO_SUBSCRIPTION) não geram mais um aviso a cada consulta (#418)\nRastreadores no modo de economia de energia não geram mais o aviso \"invalid tracker hardware response\" a cada 15 minutos; os últimos valores conhecidos de bateria e hardware são mantidos (#453)\nA página de configurações usa a configuração padrão do ioBroker (JsonConfig) em vez de uma página React própria\nO adaptador é instalado apenas pelo npm; a instalação a partir do GitHub não é mais possível, pois o repositório não contém mais os arquivos compilados",
+        "nl": "Trackers zonder actief abonnement (NO_SUBSCRIPTION) geven niet langer bij elke opvraging een waarschuwing (#418)\nTrackers in de energiebesparende modus geven niet langer elke 15 minuten de waarschuwing \"invalid tracker hardware response\"; de laatst bekende batterij- en hardwarewaarden blijven behouden (#453)\nDe instellingenpagina gebruikt de standaardconfiguratie van ioBroker (JsonConfig) in plaats van een eigen React-pagina\nDe adapter wordt alleen nog via npm geïnstalleerd; installeren vanaf GitHub is niet meer mogelijk, omdat de repository de gebouwde bestanden niet meer bevat",
+        "fr": "Les trackers sans abonnement actif (NO_SUBSCRIPTION) ne génèrent plus d'avertissement à chaque interrogation (#418)\nLes trackers en mode d'économie d'énergie ne génèrent plus l'avertissement \"invalid tracker hardware response\" toutes les 15 minutes ; les dernières valeurs connues de la batterie et du matériel sont conservées (#453)\nLa page de configuration utilise la configuration standard d'ioBroker (JsonConfig) au lieu d'une page React propre\nL'adaptateur s'installe uniquement depuis npm ; l'installation depuis GitHub n'est plus possible, car le dépôt ne contient plus les fichiers compilés",
+        "it": "I tracker senza abbonamento attivo (NO_SUBSCRIPTION) non generano più un avviso a ogni interrogazione (#418)\nI tracker in modalità di risparmio energetico non generano più l'avviso \"invalid tracker hardware response\" ogni 15 minuti; vengono mantenuti gli ultimi valori noti di batteria e hardware (#453)\nLa pagina delle impostazioni usa la configurazione standard di ioBroker (JsonConfig) invece di una pagina React propria\nL'adattatore si installa solo da npm; l'installazione da GitHub non è più possibile, perché il repository non contiene più i file compilati",
+        "es": "Los rastreadores sin suscripción activa (NO_SUBSCRIPTION) ya no generan un aviso en cada consulta (#418)\nLos rastreadores en modo de ahorro de energía ya no generan el aviso \"invalid tracker hardware response\" cada 15 minutos; se conservan los últimos valores conocidos de batería y hardware (#453)\nLa página de configuración usa la configuración estándar de ioBroker (JsonConfig) en lugar de una página React propia\nEl adaptador solo se instala desde npm; ya no es posible instalarlo desde GitHub, porque el repositorio ya no contiene los archivos compilados",
+        "pl": "Lokalizatory bez aktywnej subskrypcji (NO_SUBSCRIPTION) nie generują już ostrzeżenia przy każdym odpytaniu (#418)\nLokalizatory w trybie oszczędzania energii nie generują już co 15 minut ostrzeżenia \"invalid tracker hardware response\"; ostatnie znane wartości baterii i sprzętu są zachowywane (#453)\nStrona ustawień korzysta ze standardowej konfiguracji ioBroker (JsonConfig) zamiast własnej strony React\nAdapter jest instalowany tylko z npm; instalacja z GitHub nie jest już możliwa, ponieważ repozytorium nie zawiera już zbudowanych plików",
+        "uk": "Трекери без активної підписки (NO_SUBSCRIPTION) більше не викликають попередження під час кожного опитування (#418)\nТрекери в режимі енергозбереження більше не викликають попередження \"invalid tracker hardware response\" кожні 15 хвилин; останні відомі значення батареї та обладнання зберігаються (#453)\nСторінка налаштувань використовує стандартну конфігурацію ioBroker (JsonConfig) замість власної сторінки React\nАдаптер встановлюється лише з npm; встановлення з GitHub більше неможливе, оскільки репозиторій більше не містить зібраних файлів",
+        "zh-cn": "没有有效订阅 (NO_SUBSCRIPTION) 的追踪器不再在每次轮询时发出警告 (#418)\n处于省电模式的追踪器不再每 15 分钟发出 \"invalid tracker hardware response\" 警告；保留最后已知的电池和硬件值 (#453)\n设置页面使用 ioBroker 的标准配置 (JsonConfig)，而不是自己的 React 页面\n适配器只能通过 npm 安装；由于仓库不再包含构建后的文件，无法再从 GitHub 安装"
+      },
       "4.0.1": {
         "en": "Adapter requires node.js >= 22.19.0 now\nThe native VIS 2 widget requires VIS 2 >=2.20.x due to React 19/MUI 9 usage",
         "de": "Adapter benötigt jetzt node.js >= 22.19.0\nDas native VIS 2-Widget benötigt VIS 2 >=2.20.x wegen React 19/MUI 9",
@@ -80,19 +93,6 @@
         "pl": "Ustawienie szyfrowania symbolu dostępu",
         "uk": "Виправлення шифрування токена доступу",
         "zh-cn": "修复访问令牌的加密"
-      },
-      "2.0.0": {
-        "en": "BREAKING CHANGE: You must enter your credentials again\nOld code has been removed and GUI has been rewritten\nDependencies have been updated",
-        "de": "BREAKING CHANGE: Sie müssen Ihre Anmeldeinformationen erneut eingeben\nDer alte Code wurde entfernt und GUI wurde neu geschrieben\nAbhängigkeiten wurden aktualisiert",
-        "ru": "Ж: Вы должны снова ввести свои полномочия\nСтарый код был удален, и GUI был переписан\nЗависимость обновлена",
-        "pt": "Muita coisa: Você deve inserir suas credenciais novamente\nCódigo antigo foi removido e GUI foi reescrito\nAs dependências foram atualizadas",
-        "nl": "Breaking VERANDERING: U moet uw referenties opnieuw invoeren\nOude code is verwijderd en GUI is herschreven\nAfhankelijkheden zijn bijgewerkt",
-        "fr": "CHANGEMENT DE BREAING: Vous devez à nouveau entrer vos lettres de créances\nL'ancien code a été supprimé et l'interface graphique a été réécrite\nLes dépendances ont été actualisées",
-        "it": "CAMBIO DI BREAKING: Devi inserire nuovamente le credenziali\nVecchio codice è stato rimosso e GUI è stato riscritto\nLe dipendenze sono state aggiornate",
-        "es": "Cambiando: Debe introducir sus credenciales de nuevo\nSe ha eliminado el código antiguo y GUI ha sido reescrito\nSe han actualizado las dependencias",
-        "pl": "ZMIANA ZBIORCZA: Musisz ponownie wpisać swoje referencje\nStary kod został usunięty i GUI został przepisany\nZaktualizowano zależności",
-        "uk": "БРЕАКІНГ ЗМІН: Ви повинні ввести ваші облікові дані знову\nСтарший код був вилучений і графічний інтерфейс\nЗалежність було оновлено",
-        "zh-cn": "打破变化: 您必须再次输入您的证书\n旧代码已被删除, 并重写 GUI\n依赖关系已更新"
       }
     },
     "titleLang": {

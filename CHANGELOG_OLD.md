@@ -1,8 +1,15 @@
 # Older changes
+## 2.1.0 (2024-11-12)
+
+- (mcm1957) Adapter requires Node.js 20 now.
+- (mcm1957) Adapter requires js-controller 5.0.19 and Admin 6.17.14 now.
+- (simatec) Adapter changed to meet responsive design rules.
+- (mcm1957) Corrected an error in the jsonConfig reauthorization command.
+- (mcm1957) Dependencies have been updated.
+
 ## 2.0.1 (2024-08-20)
 
 - (bluefox) Fixed encryption of the access token.
-
 
 ## 2.0.0 (2024-08-18)
 
