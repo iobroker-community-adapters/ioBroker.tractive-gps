@@ -74,7 +74,7 @@
             "xl": 12
         },
         "interval": {
-            "type": "slider",
+            "type": "number",
             "label": "Polling interval",
             "help": "How often tracker data is refreshed. Allowed range: 120 to 3600 seconds.",
             "min": 120,
