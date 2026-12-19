@@ -177,9 +177,8 @@ export default class PetTrackerCard extends (window.visRxWidget as typeof VisRxW
         };
     }
 
-    // eslint-disable-next-line class-methods-use-this
     getWidgetInfo(): RxWidgetInfo {
-        return PetTrackerCard.getWidgetInfo();
+        return (this.constructor as typeof PetTrackerCard).getWidgetInfo();
     }
 
     static getI18nPrefix(): string {

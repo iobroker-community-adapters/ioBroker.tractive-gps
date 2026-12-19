@@ -62,12 +62,12 @@ Open the adapter instance and configure the following settings:
 | --------------------------------- | -------------------------------------------------------------------------------------------------------- |
 | Email                             | Email address of the Tractive account.                                                                   |
 | Password                          | Password of the Tractive account. It is stored using ioBroker's standard encrypted configuration format. |
-| Update interval                   | Time between regular position updates. Values between 2 and 60 minutes are available.                    |
+| Polling interval                  | Time between regular position updates in seconds, from 120 to 3600 (2 to 60 minutes).                    |
 | Resolve coordinates to an address | Requests a readable address for the current coordinates. Disable this option if no address is needed.    |
 
 Use **Test connection** to verify the entered credentials. Save all settings with the normal ioBroker **Save** button at the bottom of the configuration page.
 
-The password remains unchanged if the password field is left empty after the configuration has already been saved. Existing passwords using the older ioBroker encryption format are converted to the current AES format the next time the configuration is saved.
+The stored password is shown masked in the password field and only changes when you enter a new one.
 
 ### Data update schedule
 
@@ -199,6 +199,9 @@ Information for contributors is available in [Developer documentation](docs/DEVE
 ## Changelog
 ### **WORK IN PROGRESS**
 - (GermanBluefox) Trackers without active subscription (NO_SUBSCRIPTION) no longer cause a warning on every poll (#418)
+- (GermanBluefox) Trackers in power saving mode no longer cause the warning "invalid tracker hardware response" every 15 minutes; the last known battery and hardware values are kept (#453)
+- (GermanBluefox) The settings page uses the standard ioBroker configuration (JsonConfig) instead of an own React page
+- (GermanBluefox) The adapter is installed from npm only; an installation from GitHub is no longer possible, because the repository no longer contains the built files
 
 ### 4.0.1 (2026-11-05)
 - (copilot) Adapter requires node.js >= 22.19.0 now

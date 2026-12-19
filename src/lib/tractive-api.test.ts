@@ -1,6 +1,6 @@
 import type { AxiosRequestConfig, AxiosResponse, InternalAxiosRequestConfig } from 'axios';
 import axios, { AxiosError, AxiosHeaders } from 'axios';
-import { expect } from 'chai';
+import assert from 'node:assert/strict';
 import sinon from 'sinon';
 
 import { TractiveAPI } from './tractive-api';
@@ -86,18 +86,18 @@ describe('TractiveAPI authentication', () => {
             return Promise.reject(new Error('Unexpected test request'));
         });
 
-        expect(await client.initialize('user@example.invalid', 'test-password')).to.equal(true);
-        expect((await client.getAllTrackers()).success).to.equal(true);
+        assert.equal(await client.initialize('user@example.invalid', 'test-password'), true);
+        assert.equal((await client.getAllTrackers()).success, true);
 
-        expect(requests[0].url).to.equal('/auth/token');
-        expect(requests[0].url).not.to.contain('user@example.invalid');
-        expect(JSON.parse(String(requests[0].data))).to.deep.equal({
+        assert.equal(requests[0].url, '/auth/token');
+        assert.ok(!requests[0].url.includes('user@example.invalid'));
+        assert.deepEqual(JSON.parse(String(requests[0].data)), {
             grant_type: 'tractive',
             platform_email: 'user@example.invalid',
             platform_token: 'test-password',
         });
-        expect(requests[1].headers?.Authorization).to.equal('Bearer test-token');
-        expect(requests[1].headers?.['X-Tractive-User']).to.equal('test-user');
+        assert.equal(requests[1].headers?.Authorization, 'Bearer test-token');
+        assert.equal(requests[1].headers?.['X-Tractive-User'], 'test-user');
     });
 
     it('shares one refresh between concurrent requests', async () => {
@@ -119,7 +119,7 @@ describe('TractiveAPI authentication', () => {
             return Promise.reject(new Error('Unexpected test request'));
         });
 
-        expect(await client.initialize('user@example.invalid', 'test-password')).to.equal(true);
+        assert.equal(await client.initialize('user@example.invalid', 'test-password'), true);
         if (!client.auth) {
             throw new Error('Test setup failed to authenticate');
         }
@@ -127,8 +127,11 @@ describe('TractiveAPI authentication', () => {
 
         const results = await Promise.all([client.getAllTrackers(), client.getAllTrackers()]);
 
-        expect(results.every(result => result.success)).to.equal(true);
-        expect(authRequests).to.equal(2);
+        assert.equal(
+            results.every(result => result.success),
+            true,
+        );
+        assert.equal(authRequests, 2);
     });
 
     it('refreshes once and replays a request after HTTP 401', async () => {
@@ -155,10 +158,10 @@ describe('TractiveAPI authentication', () => {
             return Promise.reject(new Error('Unexpected test request'));
         });
 
-        expect(await client.initialize('user@example.invalid', 'test-password')).to.equal(true);
-        expect((await client.getAllTrackers()).success).to.equal(true);
-        expect(authRequests).to.equal(2);
-        expect(trackerRequests).to.equal(2);
+        assert.equal(await client.initialize('user@example.invalid', 'test-password'), true);
+        assert.equal((await client.getAllTrackers()).success, true);
+        assert.equal(authRequests, 2);
+        assert.equal(trackerRequests, 2);
     });
 
     it('honors Retry-After without exposing the request URL', async () => {
@@ -192,10 +195,10 @@ describe('TractiveAPI authentication', () => {
             },
         );
 
-        expect(await client.initialize('user@example.invalid', 'test-password')).to.equal(true);
-        expect((await client.getAllTrackers()).success).to.equal(true);
-        expect(waits[0]).to.equal(2000);
-        expect(trackerRequests).to.equal(2);
+        assert.equal(await client.initialize('user@example.invalid', 'test-password'), true);
+        assert.equal((await client.getAllTrackers()).success, true);
+        assert.equal(waits[0], 2000);
+        assert.equal(trackerRequests, 2);
     });
 
     it('reuses the resolved address while tracker coordinates are unchanged', async () => {
@@ -234,11 +237,11 @@ describe('TractiveAPI authentication', () => {
             { reverseGeocoding: true },
         );
 
-        expect(await client.initialize('user@example.invalid', 'test-password')).to.equal(true);
-        expect((await client.getTrackerLocation('tracker-1')).success).to.equal(true);
-        expect((await client.getTrackerLocation('tracker-1')).success).to.equal(true);
-        expect(positionRequests).to.equal(2);
-        expect(addressRequests).to.equal(1);
+        assert.equal(await client.initialize('user@example.invalid', 'test-password'), true);
+        assert.equal((await client.getTrackerLocation('tracker-1')).success, true);
+        assert.equal((await client.getTrackerLocation('tracker-1')).success, true);
+        assert.equal(positionRequests, 2);
+        assert.equal(addressRequests, 1);
     });
 
     it('treats a missing tracker position as valid without warning', async () => {
@@ -261,10 +264,10 @@ describe('TractiveAPI authentication', () => {
             return Promise.reject(new Error('Unexpected test request'));
         });
 
-        expect(await client.initialize('user@example.invalid', 'test-password')).to.equal(true);
-        expect((await client.getTrackerLocation('tracker-1')).success).to.equal(true);
-        expect(await client.getTrackerLocation('tracker-2')).to.deep.equal({ success: true, data: {} });
-        expect((client.log.warn as sinon.SinonStub).called).to.equal(false);
+        assert.equal(await client.initialize('user@example.invalid', 'test-password'), true);
+        assert.equal((await client.getTrackerLocation('tracker-1')).success, true);
+        assert.deepEqual(await client.getTrackerLocation('tracker-2'), { success: true, data: {} });
+        assert.equal((client.log.warn as sinon.SinonStub).called, false);
     });
 
     it('warns only once per tracker about repeatedly invalid positions', async () => {
@@ -284,12 +287,70 @@ describe('TractiveAPI authentication', () => {
             return Promise.reject(new Error('Unexpected test request'));
         });
 
-        expect(await client.initialize('user@example.invalid', 'test-password')).to.equal(true);
+        assert.equal(await client.initialize('user@example.invalid', 'test-password'), true);
         for (let poll = 0; poll < 3; poll++) {
-            expect((await client.getTrackerLocation('tracker-1')).success).to.equal(false);
+            assert.equal((await client.getTrackerLocation('tracker-1')).success, false);
         }
-        expect((client.log.warn as sinon.SinonStub).callCount).to.equal(1);
-        expect((client.log.debug as sinon.SinonStub).callCount).to.equal(2);
+        assert.equal((client.log.warn as sinon.SinonStub).callCount, 1);
+        assert.equal((client.log.debug as sinon.SinonStub).callCount, 2);
+    });
+
+    it('treats an empty hardware report as valid without warning', async () => {
+        const client = createClient(config => {
+            if (config.url === '/auth/token') {
+                return Promise.resolve(
+                    response(config, {
+                        access_token: 'test-token',
+                        expires_at: Math.floor(Date.now() / 1000) + 3600,
+                        user_id: 'test-user',
+                    }),
+                );
+            }
+            if (config.url === '/device_hw_report/tracker-1') {
+                return Promise.resolve(response(config, null));
+            }
+            if (config.url === '/device_hw_report/tracker-2') {
+                return Promise.resolve(response(config, ''));
+            }
+            return Promise.reject(new Error('Unexpected test request'));
+        });
+
+        assert.equal(await client.initialize('user@example.invalid', 'test-password'), true);
+        assert.deepEqual(await client.getTrackerHardware('tracker-1'), { success: true, data: {} });
+        assert.deepEqual(await client.getTrackerHardware('tracker-2'), { success: true, data: {} });
+        assert.equal((client.log.warn as sinon.SinonStub).called, false);
+    });
+
+    it('warns only once per tracker about repeatedly invalid hardware reports', async () => {
+        let hardwareReport: unknown = ['invalid'];
+        const client = createClient(config => {
+            if (config.url === '/auth/token') {
+                return Promise.resolve(
+                    response(config, {
+                        access_token: 'test-token',
+                        expires_at: Math.floor(Date.now() / 1000) + 3600,
+                        user_id: 'test-user',
+                    }),
+                );
+            }
+            if (config.url === '/device_hw_report/tracker-1') {
+                return Promise.resolve(response(config, hardwareReport));
+            }
+            return Promise.reject(new Error('Unexpected test request'));
+        });
+
+        assert.equal(await client.initialize('user@example.invalid', 'test-password'), true);
+        for (let poll = 0; poll < 3; poll++) {
+            assert.equal((await client.getTrackerHardware('tracker-1')).success, false);
+        }
+        assert.equal((client.log.warn as sinon.SinonStub).callCount, 1);
+
+        // A valid report resets the warning, so the next invalid one is reported again
+        hardwareReport = { battery_level: 50 };
+        assert.equal((await client.getTrackerHardware('tracker-1')).success, true);
+        hardwareReport = ['invalid'];
+        assert.equal((await client.getTrackerHardware('tracker-1')).success, false);
+        assert.equal((client.log.warn as sinon.SinonStub).callCount, 2);
     });
 
     it('uses the documented GET command endpoints with encoded tracker IDs', async () => {
@@ -308,16 +369,19 @@ describe('TractiveAPI authentication', () => {
             return Promise.resolve(response(config, {}));
         });
 
-        expect(await client.initialize('user@example.invalid', 'test-password')).to.equal(true);
+        assert.equal(await client.initialize('user@example.invalid', 'test-password'), true);
         await client.setLiveTracking('tracker/id', true);
         await client.setLed('tracker/id', false);
         await client.setBuzzer('tracker/id', true);
 
-        expect(requests.slice(1).map(request => [request.method, request.url])).to.deep.equal([
-            ['get', '/tracker/tracker%2Fid/command/live_tracking/on'],
-            ['get', '/tracker/tracker%2Fid/command/led_control/off'],
-            ['get', '/tracker/tracker%2Fid/command/buzzer_control/on'],
-        ]);
+        assert.deepEqual(
+            requests.slice(1).map(request => [request.method, request.url]),
+            [
+                ['get', '/tracker/tracker%2Fid/command/live_tracking/on'],
+                ['get', '/tracker/tracker%2Fid/command/led_control/off'],
+                ['get', '/tracker/tracker%2Fid/command/buzzer_control/on'],
+            ],
+        );
     });
 
     it('retrieves complete pet details from the trackable-object endpoint', async () => {
@@ -336,9 +400,9 @@ describe('TractiveAPI authentication', () => {
             return Promise.resolve(response(config, { _id: 'pet/id', details: { name: 'Bärli' } }));
         });
 
-        expect(await client.initialize('user@example.invalid', 'test-password')).to.equal(true);
-        expect((await client.getPet('pet/id')).success).to.equal(true);
-        expect(requests[1].url).to.equal('/trackable_object/pet%2Fid');
+        assert.equal(await client.initialize('user@example.invalid', 'test-password'), true);
+        assert.equal((await client.getPet('pet/id')).success, true);
+        assert.equal(requests[1].url, '/trackable_object/pet%2Fid');
     });
 
     it('retrieves account, subscription, and share resources', async () => {
@@ -360,22 +424,26 @@ describe('TractiveAPI authentication', () => {
             return Promise.resolve(response(config, { _id: 'resource-1' }));
         });
 
-        expect(await client.initialize('user@example.invalid', 'test-password')).to.equal(true);
-        expect((await client.getAccount()).success).to.equal(true);
-        expect((await client.getSubscriptions()).success).to.equal(true);
-        expect((await client.getSubscription('subscription/id')).success).to.equal(true);
-        expect((await client.getShares()).success).to.equal(true);
-        expect(requests.slice(1).map(request => request.url)).to.deep.equal([
-            '/user/test%2Fuser',
-            '/user/test%2Fuser/subscriptions',
-            '/subscription/subscription%2Fid',
-            '/user/test%2Fuser/shares',
-        ]);
+        assert.equal(await client.initialize('user@example.invalid', 'test-password'), true);
+        assert.equal((await client.getAccount()).success, true);
+        assert.equal((await client.getSubscriptions()).success, true);
+        assert.equal((await client.getSubscription('subscription/id')).success, true);
+        assert.equal((await client.getShares()).success, true);
+        assert.deepEqual(
+            requests.slice(1).map(request => request.url),
+            [
+                '/user/test%2Fuser',
+                '/user/test%2Fuser/subscriptions',
+                '/subscription/subscription%2Fid',
+                '/user/test%2Fuser/shares',
+            ],
+        );
     });
 
     it('builds the public Tractive CDN profile-picture URL', () => {
         const client = createClient(config => Promise.resolve(response(config, {})));
-        expect(client.getProfilePictureUrl('image/id')).to.equal(
+        assert.equal(
+            client.getProfilePictureUrl('image/id'),
             'https://cdn.tractive.com/3/media/resource/image%2Fid.jpg',
         );
     });
@@ -394,11 +462,11 @@ describe('TractiveAPI authentication', () => {
 
         const pictureUrl = await client.getProfilePictureUrl('image/id');
 
-        expect(pictureUrl).to.equal('../tractive-gps.0.images/profile-images/image_id.jpg');
-        expect(requests[0].url).to.equal('https://cdn.tractive.com/3/media/resource/image%2Fid.jpg');
-        expect(requests[0].headers?.Authorization).to.equal(undefined);
-        expect(writeFileAsync.calledOnce).to.equal(true);
-        expect(writeFileAsync.firstCall.args.slice(0, 2)).to.deep.equal([
+        assert.equal(pictureUrl, '../tractive-gps.0.images/profile-images/image_id.jpg');
+        assert.equal(requests[0].url, 'https://cdn.tractive.com/3/media/resource/image%2Fid.jpg');
+        assert.equal(requests[0].headers?.Authorization, undefined);
+        assert.equal(writeFileAsync.calledOnce, true);
+        assert.deepEqual(writeFileAsync.firstCall.args.slice(0, 2), [
             'tractive-gps.0.images',
             'profile-images/image_id.jpg',
         ]);
@@ -422,11 +490,11 @@ describe('TractiveAPI authentication', () => {
             );
         });
 
-        expect(await client.initialize('user@example.invalid', 'test-password')).to.equal(true);
+        assert.equal(await client.initialize('user@example.invalid', 'test-password'), true);
         const result = await client.getImage('image-1');
-        expect(result.success && result.data.url).to.equal('https://example.invalid/pet.jpg');
-        expect(requests[1].url).to.equal('https://graph.tractive.com/3/bulk');
-        expect(JSON.parse(String(requests[1].data))).to.deep.equal([{ _id: 'image-1', _type: 'image' }]);
+        assert.equal(result.success && result.data.url, 'https://example.invalid/pet.jpg');
+        assert.equal(requests[1].url, 'https://graph.tractive.com/3/bulk');
+        assert.deepEqual(JSON.parse(String(requests[1].data)), [{ _id: 'image-1', _type: 'image' }]);
     });
 
     it('rejects malformed endpoint data at the API boundary', async () => {
@@ -443,8 +511,8 @@ describe('TractiveAPI authentication', () => {
             return Promise.resolve(response(config, ['not-an-object']));
         });
 
-        expect(await client.initialize('user@example.invalid', 'test-password')).to.equal(true);
-        expect(await client.getAllTrackers()).to.deep.equal({
+        assert.equal(await client.initialize('user@example.invalid', 'test-password'), true);
+        assert.deepEqual(await client.getAllTrackers(), {
             success: false,
             error: 'Invalid tracker list response',
         });

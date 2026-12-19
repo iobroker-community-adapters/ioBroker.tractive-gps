@@ -1,4 +1,4 @@
-import { expect } from 'chai';
+import assert from 'node:assert/strict';
 import sinon from 'sinon';
 
 import type { StateDeps, TrackerStateModel } from './stateHelpers';
@@ -26,12 +26,12 @@ describe('tracker state model', () => {
 
         await writeTrackerStates(deps, tracker(['LT', 'BUZZER']));
 
-        expect(objects.has('trackers.tracker-1.commands.liveTracking')).to.equal(true);
-        expect(objects.has('trackers.tracker-1.commands.buzzer')).to.equal(true);
-        expect(objects.has('trackers.tracker-1.commands.led')).to.equal(false);
+        assert.equal(objects.has('trackers.tracker-1.commands.liveTracking'), true);
+        assert.equal(objects.has('trackers.tracker-1.commands.buzzer'), true);
+        assert.equal(objects.has('trackers.tracker-1.commands.led'), false);
         const common = objects.get('trackers.tracker-1.commands.liveTracking')?.common as
             ioBroker.StateCommon | undefined;
-        expect(common?.write).to.equal(true);
+        assert.equal(common?.write, true);
     });
 
     it('writes selected values without expanding array items', async () => {
@@ -54,10 +54,10 @@ describe('tracker state model', () => {
             { complete: true },
         );
 
-        expect(states.get('account.email')).to.equal('local@example');
-        expect(states.get('subscriptions.sub1.services')).to.equal('["CARE"]');
-        expect(states.has('subscriptions.sub1.servicesItems.0')).to.equal(false);
-        expect(String(states.get('info.currentApi'))).to.equal('{"complete":true}');
+        assert.equal(states.get('account.email'), 'local@example');
+        assert.equal(states.get('subscriptions.sub1.services'), '["CARE"]');
+        assert.equal(states.has('subscriptions.sub1.servicesItems.0'), false);
+        assert.equal(String(states.get('info.currentApi')), '{"complete":true}');
     });
 
     it('does not recreate the removed legacy tracker hierarchy', async () => {
@@ -77,7 +77,7 @@ describe('tracker state model', () => {
 
         await writeTrackerStates(deps, { ...tracker([]), batteryLevel: 42 });
 
-        expect(written.has('tracker-1.device_hw_report.battery_level')).to.equal(false);
-        expect(written.has('tracker-1.device_pos_report.latitude')).to.equal(false);
+        assert.equal(written.has('tracker-1.device_hw_report.battery_level'), false);
+        assert.equal(written.has('tracker-1.device_pos_report.latitude'), false);
     });
 });

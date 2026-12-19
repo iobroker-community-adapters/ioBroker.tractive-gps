@@ -70,7 +70,8 @@ export class TractiveAPI implements ITractiveApiEndpoints {
         string,
         { latitude: number; longitude: number; address: TractiveAddress }
     >();
-    private readonly invalidLocationWarned = new Set<string>();
+    /** Keys of invalid responses that were already logged as warning, e.g. `location:<trackerId>` */
+    private readonly warnedInvalidResponses = new Set<string>();
 
     /**
      *
@@ -333,6 +334,24 @@ export class TractiveAPI implements ITractiveApiEndpoints {
         return value !== null && typeof value === 'object' && !Array.isArray(value);
     }
 
+    /** Tractive answers with an empty body when it has no report for a tracker */
+    private static isEmpty(value: unknown): boolean {
+        return value === null || value === undefined || value === '';
+    }
+
+    /**
+     * Logs a repeated invalid response only once as warning and then at debug level,
+     * so a tracker that keeps answering the same way does not flood the log on every poll.
+     */
+    private warnOnce(key: string, message: string): void {
+        if (this.warnedInvalidResponses.has(key)) {
+            this.log.debug(message);
+        } else {
+            this.warnedInvalidResponses.add(key);
+            this.log.warn(message);
+        }
+    }
+
     private async getRecord(endpoint: string, resource: string): Promise<TractiveAPIResponse<Record<string, unknown>>> {
         const response = await this.apiCall<unknown>('get', endpoint);
         if (!response.success) {
@@ -495,7 +514,7 @@ export class TractiveAPI implements ITractiveApiEndpoints {
             if (!rawResponse.success) {
                 return rawResponse;
             }
-            if (rawResponse.data === null || rawResponse.data === undefined || rawResponse.data === '') {
+            if (TractiveAPI.isEmpty(rawResponse.data)) {
                 this.log.debug(`Tractive returned no location for tracker ${trackerID}`);
                 return { success: true, data: {} };
             }
@@ -510,17 +529,13 @@ export class TractiveAPI implements ITractiveApiEndpoints {
                             coordinate => typeof coordinate === 'number' && Number.isFinite(coordinate),
                         )))
             ) {
-                // Log only once per tracker as warning to avoid flooding the log on every poll
-                const message = `Tractive returned an invalid tracker location response for tracker ${trackerID}`;
-                if (this.invalidLocationWarned.has(trackerID)) {
-                    this.log.debug(message);
-                } else {
-                    this.log.warn(message);
-                    this.invalidLocationWarned.add(trackerID);
-                }
+                this.warnOnce(
+                    `location:${trackerID}`,
+                    `Tractive returned an invalid tracker location response for tracker ${trackerID}`,
+                );
                 return { success: false, error: 'Invalid tracker location response' };
             }
-            this.invalidLocationWarned.delete(trackerID);
+            this.warnedInvalidResponses.delete(`location:${trackerID}`);
             const response: TractiveAPIResponse<TractiveTrackerLocation> = {
                 success: true,
                 data: rawResponse.data,
@@ -582,7 +597,24 @@ export class TractiveAPI implements ITractiveApiEndpoints {
         if (!this.auth) {
             return { success: false, error: 'Not authenticated' };
         }
-        return this.getRecord(`/device_hw_report/${encodeURIComponent(trackerID)}`, 'tracker hardware');
+        const response = await this.apiCall<unknown>('get', `/device_hw_report/${encodeURIComponent(trackerID)}`);
+        if (!response.success) {
+            return response;
+        }
+        // A tracker in power saving mode may have no current hardware report
+        if (TractiveAPI.isEmpty(response.data)) {
+            this.log.debug(`Tractive returned no hardware report for tracker ${trackerID}`);
+            return { success: true, data: {} };
+        }
+        if (!TractiveAPI.isRecord(response.data)) {
+            this.warnOnce(
+                `hardware:${trackerID}`,
+                `Tractive returned an invalid tracker hardware response for tracker ${trackerID}`,
+            );
+            return { success: false, error: 'Invalid tracker hardware response' };
+        }
+        this.warnedInvalidResponses.delete(`hardware:${trackerID}`);
+        return { success: true, data: response.data };
     }
 
     async setLiveTracking(trackerID: string, enabled: boolean): Promise<TractiveAPIResponse<unknown>> {

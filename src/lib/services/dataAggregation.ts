@@ -481,14 +481,16 @@ async function synchronize(api: ITractiveApiEndpoints, fullSync: boolean): Promi
             cache.noSubscriptionLogged.delete(trackerId);
             location = await api.getTrackerLocation(trackerId);
         }
-        const hardware = hardwareSyncDue
-            ? await api.getTrackerHardware(trackerId)
-            : { success: true as const, data: cache.trackerHardware.get(trackerId) ?? {} };
+        if (hardwareSyncDue) {
+            const report = await api.getTrackerHardware(trackerId);
+            // An empty or failed report (e.g. in power saving mode) keeps the last known values
+            if (report.success && Object.keys(report.data).length) {
+                cache.trackerHardware.set(trackerId, report.data);
+            }
+        }
+        const hardware = { success: true as const, data: cache.trackerHardware.get(trackerId) ?? {} };
         if (fullSync && details.success) {
             cache.trackerDetails.set(trackerId, details.data);
-        }
-        if (hardwareSyncDue && hardware.success) {
-            cache.trackerHardware.set(trackerId, hardware.data);
         }
         trackerApiData[trackerId] = {
             list: trackerListItem,

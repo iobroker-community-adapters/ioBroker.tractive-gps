@@ -4,7 +4,6 @@
   "npmClient": "npm",
   "packages": [
     ".",
-    "src-admin",
     "src-widgets"
   ]
 }

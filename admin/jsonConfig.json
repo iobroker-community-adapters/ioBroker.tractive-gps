@@ -1,0 +1,103 @@
+{
+    "i18n": true,
+    "type": "panel",
+    "items": {
+        "_logo": {
+            "type": "staticImage",
+            "src": "tractive-logo.svg",
+            "href": "https://tractive.com",
+            "style": {
+                "height": 40
+            },
+            "xs": 12,
+            "sm": 12,
+            "md": 12,
+            "lg": 12,
+            "xl": 12
+        },
+        "_headerAccount": {
+            "type": "header",
+            "text": "Account",
+            "size": 3,
+            "newLine": true,
+            "xs": 12,
+            "sm": 12,
+            "md": 12,
+            "lg": 12,
+            "xl": 12
+        },
+        "email": {
+            "type": "text",
+            "label": "Tractive account email",
+            "help": "The email address used for the Tractive account.",
+            "newLine": true,
+            "xs": 12,
+            "sm": 12,
+            "md": 6,
+            "lg": 4,
+            "xl": 4
+        },
+        "password": {
+            "type": "password",
+            "label": "Tractive account password",
+            "visible": true,
+            "xs": 12,
+            "sm": 12,
+            "md": 6,
+            "lg": 4,
+            "xl": 4
+        },
+        "_testConnection": {
+            "type": "sendTo",
+            "label": "Test connection",
+            "command": "testConnection",
+            "jsonData": "{\"email\": \"${data.email}\", \"password\": \"${data.password}\"}",
+            "disabled": "!data.email || !data.password",
+            "showProcess": true,
+            "variant": "outlined",
+            "newLine": true,
+            "xs": 12,
+            "sm": 12,
+            "md": 6,
+            "lg": 4,
+            "xl": 4
+        },
+        "_headerUpdates": {
+            "type": "header",
+            "text": "Data updates",
+            "size": 3,
+            "newLine": true,
+            "xs": 12,
+            "sm": 12,
+            "md": 12,
+            "lg": 12,
+            "xl": 12
+        },
+        "interval": {
+            "type": "slider",
+            "label": "Polling interval",
+            "help": "How often tracker data is refreshed. Allowed range: 120 to 3600 seconds.",
+            "min": 120,
+            "max": 3600,
+            "step": 60,
+            "unit": "seconds",
+            "newLine": true,
+            "xs": 12,
+            "sm": 12,
+            "md": 6,
+            "lg": 4,
+            "xl": 4
+        },
+        "reverseGeocoding": {
+            "type": "checkbox",
+            "label": "Resolve coordinates to an address",
+            "help": "Optional: sends precise coordinates to Tractive's address service. Disabled by default.",
+            "newLine": true,
+            "xs": 12,
+            "sm": 12,
+            "md": 12,
+            "lg": 12,
+            "xl": 12
+        }
+    }
+}
