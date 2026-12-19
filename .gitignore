@@ -27,3 +27,8 @@ admin/src/.DS_Store
 
 # Local API samples may contain private account and location data
 /API Result.ts
+
+# Build output: made by "npm run build" locally and in CI, published through "files" in package.json
+build/
+*.tsbuildinfo
+widgets/tractive-gps/

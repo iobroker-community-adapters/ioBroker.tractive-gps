@@ -158,6 +158,7 @@
     },
     "messagebox": true,
     "stopBeforeUpdate": true,
+    "nogit": true,
     "adminUI": {
       "config": "json"
     },

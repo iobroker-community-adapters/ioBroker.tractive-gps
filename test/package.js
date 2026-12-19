@@ -67,23 +67,20 @@ describe('Validate maintenance dependency policy', () => {
     });
 });
 
-describe('Validate classic VIS 1 widget files', () => {
+// The built widget files are checked by test/build.js, which runs after the build (npm run test:build)
+describe('Validate classic VIS 1 widget sources', () => {
     const adapterRoot = path.join(__dirname, '..');
     const widgetHtml = path.join(adapterRoot, 'widgets', 'tractive-gps.html');
-    const widgetDirectory = path.join(adapterRoot, 'widgets', 'tractive-gps', 'vis1');
     const widgetSourceDirectory = path.join(adapterRoot, 'src-widgets', 'public', 'vis1');
 
-    it('ships the template, implementation, styles, and Leaflet runtime', () => {
+    it('has the template, implementation, styles, and Leaflet runtime', () => {
         for (const file of [
             widgetHtml,
-            path.join(widgetDirectory, 'tractive-gps-vis1.js'),
-            path.join(widgetDirectory, 'tractive-gps-vis1.css'),
-            path.join(widgetDirectory, 'vendor', 'leaflet', 'leaflet.js'),
-            path.join(widgetDirectory, 'vendor', 'leaflet', 'leaflet.css'),
-            path.join(widgetDirectory, 'vendor', 'leaflet', 'LICENSE'),
             path.join(widgetSourceDirectory, 'tractive-gps-vis1.js'),
             path.join(widgetSourceDirectory, 'tractive-gps-vis1.css'),
             path.join(widgetSourceDirectory, 'vendor', 'leaflet', 'leaflet.js'),
+            path.join(widgetSourceDirectory, 'vendor', 'leaflet', 'leaflet.css'),
+            path.join(widgetSourceDirectory, 'vendor', 'leaflet', 'LICENSE'),
         ]) {
             assert.equal(fs.existsSync(file), true, `${file} must be included`);
         }
@@ -101,8 +98,6 @@ describe('Validate classic VIS 1 widget files', () => {
 });
 
 describe('Validate native VIS 2 widget compatibility', () => {
-    const adapterRoot = path.join(__dirname, '..');
-    const widgetDirectory = path.join(adapterRoot, 'widgets', 'tractive-gps');
     const widgetPackage = require('../src-widgets/package.json');
     const ioPackage = require('../io-package.json');
 
@@ -117,24 +112,5 @@ describe('Validate native VIS 2 widget compatibility', () => {
             ioPackage.common.globalDependencies.some(dependency => dependency['vis-2'] !== undefined),
             false,
         );
-    });
-
-    it('ships a module-federation manifest built with React 19 and MUI 9', () => {
-        const manifest = JSON.parse(fs.readFileSync(path.join(widgetDirectory, 'mf-manifest.json'), 'utf8'));
-        const sharedVersions = Object.fromEntries(manifest.shared.map(dependency => [dependency.name, dependency.version]));
-        assert.match(sharedVersions.react, /^19\./);
-        assert.match(sharedVersions['react-dom'], /^19\./);
-        assert.match(sharedVersions['react/jsx-runtime'], /^19\./);
-        assert.match(sharedVersions['@mui/material'], /^9\./);
-    });
-
-    it('does not ship the incompatible React 18 JSX runtime internals', () => {
-        const javascript = fs
-            .readdirSync(path.join(widgetDirectory, 'assets'))
-            .filter(file => file.endsWith('.js'))
-            .map(file => fs.readFileSync(path.join(widgetDirectory, 'assets', file), 'utf8'))
-            .join('\n');
-        assert.doesNotMatch(javascript, /ReactCurrentOwner/);
-        assert.doesNotMatch(javascript, /Symbol\.for\(["']react\.element["']\)/);
     });
 });

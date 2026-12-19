@@ -201,6 +201,7 @@ Information for contributors is available in [Developer documentation](docs/DEVE
 - (GermanBluefox) Trackers without active subscription (NO_SUBSCRIPTION) no longer cause a warning on every poll (#418)
 - (GermanBluefox) Trackers in power saving mode no longer cause the warning "invalid tracker hardware response" every 15 minutes; the last known battery and hardware values are kept (#453)
 - (GermanBluefox) The settings page uses the standard ioBroker configuration (JsonConfig) instead of an own React page
+- (GermanBluefox) The adapter is installed from npm only; an installation from GitHub is no longer possible, because the repository no longer contains the built files
 
 ### 4.0.1 (2026-11-05)
 - (copilot) Adapter requires node.js >= 22.19.0 now

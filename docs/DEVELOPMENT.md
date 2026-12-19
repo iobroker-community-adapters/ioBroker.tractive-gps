@@ -30,10 +30,14 @@ src/
 
 src-widgets/                        VIS 2 PetTrackerCard widget
 admin/                              JsonConfig settings page, translations, and icons
-widgets/                            Built VIS 2 files and classic VIS 1 widget sources
-build/                              Compiled adapter backend
-test/                               Package and integration tests
+widgets/                            Classic VIS 1 widget registration (tractive-gps.html)
+build/                              Compiled adapter backend (build output, not in Git)
+widgets/tractive-gps/               Built VIS 2 and VIS 1 widget files (build output, not in Git)
+test/                               Package, build, and integration tests
 ```
+
+Build output is not committed. `io-package.json` sets `common.nogit`, so the adapter is installed from npm only; the npm package
+contains the build output through `files` in `package.json`. Run `npm run build` before starting the adapter locally.
 
 ## Adapter lifecycle
 
@@ -134,6 +138,7 @@ Individual commands:
 ```bash
 npm run test:unit
 npm run test:package
+npm run test:build        # checks the build output, run it after npm run build
 npm run test:integration
 npm run build:ts
 npm run build:widgets

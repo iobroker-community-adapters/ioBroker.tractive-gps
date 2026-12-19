@@ -84,6 +84,7 @@
     "watch:ts": "build-adapter ts --watch",
     "test:unit": "mocha --config test/mocharc.custom.json src/**/*.test.ts",
     "test:package": "mocha test/package --exit",
+    "test:build": "mocha test/build --exit",
     "test:integration": "mocha test/integration --exit",
     "test": "npm run test:unit && npm run test:package",
     "check": "tsc --noEmit && npm --workspace @tractive-gps/vis-widgets run check",
