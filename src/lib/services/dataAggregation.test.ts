@@ -284,4 +284,44 @@ describe('data aggregation migration', () => {
         expect(states.get('trackers.tracker-1.status.state')).to.equal('NO_SUBSCRIPTION');
         expect(states.get('trackers.tracker-1.hardware.batteryLevel')).to.equal(80);
     });
+
+    it('keeps the last known hardware values when the hardware report is empty', async () => {
+        const states = new Map<string, ioBroker.StateValue>();
+        const log = { warn: sinon.stub(), info: sinon.stub(), debug: sinon.stub() };
+        const getTrackerHardware = sinon.stub().resolves({ success: true, data: { battery_level: 80 } });
+        const api: ITractiveApiEndpoints = {
+            auth: null,
+            log: log as unknown as ioBroker.Logger,
+            extendObjectAsync: sinon.stub().resolves(undefined) as ITractiveApiEndpoints['extendObjectAsync'],
+            setState: sinon.stub().callsFake((id: string, value: ioBroker.StateValue) => {
+                states.set(id, value);
+                return Promise.resolve(undefined);
+            }) as ITractiveApiEndpoints['setState'],
+            getObjectAsync: sinon.stub().resolves(null),
+            getAccount: () => Promise.resolve({ success: true, data: {} }),
+            getSubscriptions: () => Promise.resolve({ success: true, data: [] }),
+            getSubscription: () => Promise.resolve({ success: false, error: 'not called' }),
+            getShares: () => Promise.resolve({ success: true, data: [] }),
+            getProfilePictureUrl: id => id,
+            getPets: () => Promise.resolve({ success: true, data: [] }),
+            getPet: () => Promise.resolve({ success: false, error: 'not called' }),
+            getImage: () => Promise.resolve({ success: false, error: 'not called' }),
+            getAllTrackers: () => Promise.resolve({ success: true, data: [{ _id: 'tracker-1' }] }),
+            getTracker: () => Promise.resolve({ success: true, data: { _id: 'tracker-1', state: 'OPERATIONAL' } }),
+            getTrackerLocation: () => Promise.resolve({ success: true, data: {} }),
+            getTrackerHardware,
+        };
+
+        expect((await updateAllData(api)).success).to.equal(true);
+        expect(states.get('trackers.tracker-1.hardware.batteryLevel')).to.equal(80);
+
+        // Power saving mode: Tractive answers without a hardware report
+        getTrackerHardware.resolves({ success: true, data: {} });
+        states.clear();
+        expect((await updateAllData(api)).success).to.equal(true);
+
+        expect(getTrackerHardware.callCount).to.equal(2);
+        expect(states.get('trackers.tracker-1.hardware.batteryLevel')).to.equal(80);
+        expect(log.warn.called).to.equal(false);
+    });
 });
