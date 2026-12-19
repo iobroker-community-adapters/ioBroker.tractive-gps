@@ -331,6 +331,7 @@ class TractiveGPS extends utils.Adapter {
                   ? { email: this.config.email, password: this.config.password }
                   : null;
 
+        // The sendTo button of jsonConfig shows `result` or `error`; both are keys of admin/i18n
         if (!credentials) {
             this.sendTo(
                 message.from,
@@ -353,7 +354,9 @@ class TractiveGPS extends utils.Adapter {
             this.sendTo(
                 message.from,
                 message.command,
-                success ? { success: true } : { success: false, error: 'Authentication failed' },
+                success
+                    ? { success: true, result: 'Connection successful' }
+                    : { success: false, error: 'Connection failed' },
                 message.callback,
             );
         } finally {

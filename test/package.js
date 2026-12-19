@@ -65,14 +65,6 @@ describe('Validate maintenance dependency policy', () => {
             assert.doesNotThrow(() => require.resolve(name));
         }
     });
-
-    it('keeps Admin and VIS widget React and MUI versions aligned', () => {
-        const admin = require('../src-admin/package.json').devDependencies;
-        const widgets = require('../src-widgets/package.json').devDependencies;
-        for (const name of ['react', 'react-dom', '@types/react', '@types/react-dom', '@mui/material']) {
-            assert.equal(admin[name], widgets[name], name);
-        }
-    });
 });
 
 describe('Validate classic VIS 1 widget files', () => {

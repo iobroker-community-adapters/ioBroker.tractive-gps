@@ -8,7 +8,6 @@
 node_modules
 .npm-cache/
 nbproject
-/src-admin/package-lock.json
 
 # npm package files
 iobroker.*.tgz

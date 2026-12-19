@@ -37,7 +37,6 @@
     "node": ">=22.19.0"
   },
   "workspaces": [
-    "src-admin",
     "src-widgets"
   ],
   "dependencies": {
@@ -66,8 +65,7 @@
   "main": "build/main.js",
   "files": [
     "admin/i18n/",
-    "admin/index_m.html",
-    "admin/index.js",
+    "admin/jsonConfig.json",
     "admin/tractive-gps.png",
     "admin/tractive-logo.svg",
     "build/",
@@ -77,9 +75,8 @@
     "LICENSE"
   ],
   "scripts": {
-    "prebuild": "rimraf build admin/build admin/.watch",
-    "build": "build-adapter ts && npm run build:admin && npm run build:widgets",
-    "build:admin": "npm --workspace @tractive-gps/admin run build",
+    "prebuild": "rimraf build",
+    "build": "build-adapter ts && npm run build:widgets",
     "build:widgets": "npm --workspace @tractive-gps/vis-widgets run build",
     "watch": "build-adapter ts --watch",
     "prebuild:ts": "rimraf build",
@@ -89,8 +86,8 @@
     "test:package": "mocha test/package --exit",
     "test:integration": "mocha test/integration --exit",
     "test": "npm run test:unit && npm run test:package",
-    "check": "tsc --noEmit && npm --workspace @tractive-gps/admin run check && npm --workspace @tractive-gps/vis-widgets run check",
-    "lint": "eslint src && npm --workspace @tractive-gps/admin run lint && npm --workspace @tractive-gps/vis-widgets run lint",
+    "check": "tsc --noEmit && npm --workspace @tractive-gps/vis-widgets run check",
+    "lint": "eslint src && npm --workspace @tractive-gps/vis-widgets run lint",
     "lint:fix": "eslint --fix src",
     "format": "prettier --write \"src/**/*.{js,ts,tsx}\"",
     "format:check": "prettier --check \"src/**/*.{js,ts,tsx}\"",

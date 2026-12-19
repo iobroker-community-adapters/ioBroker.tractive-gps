@@ -28,9 +28,8 @@ src/
 │   └── services/dataAggregation.ts API normalization and synchronization
 └── types/types.ts                  Shared backend types
 
-src-admin/                          React-based Admin 8 configuration
 src-widgets/                        VIS 2 PetTrackerCard widget
-admin/                              Built Admin files and translations
+admin/                              JsonConfig settings page, translations, and icons
 widgets/                            Built VIS 2 files and classic VIS 1 widget sources
 build/                              Compiled adapter backend
 test/                               Package and integration tests
@@ -67,8 +66,8 @@ The Tractive interface is unofficial and may change without notice. Endpoint cha
 
 ## Credentials
 
-The Admin application uses `AdminConnection` from `@iobroker/socket-client`. The normal ioBroker Save button calls the server-side `encrypt()` method
-so passwords are written in ioBroker's AES configuration format.
+The settings page is a JsonConfig. Admin decrypts the password for the form and encrypts it again on Save, because it is listed in
+`encryptedNative`.
 
 `io-package.json` declares the password in both `encryptedNative` and `protectedNative`. The adapter receives the decrypted value from js-controller
 at runtime.
@@ -96,10 +95,9 @@ after the Tractive request succeeds.
 
 ## Admin UI
 
-The Admin 8 application is located in `src-admin/` and uses React, TypeScript, Material UI, `@iobroker/gui-components`, and `AdminConnection`.
-
-The configuration is saved exclusively through the standard ioBroker Save workflow. Translations must be updated for every locale in
-`admin/i18n/`, which is also used by the Admin build.
+The settings page is `admin/jsonConfig.json`. Its texts are keys of `admin/i18n/<lang>.json`; update every locale when a text changes.
+The **Test connection** button sends the unsaved email and password with the command `testConnection`. The adapter answers with `result` or
+`error`, both keys of `admin/i18n/`, which the button shows.
 
 ## VIS widgets
 
@@ -138,14 +136,13 @@ npm run test:unit
 npm run test:package
 npm run test:integration
 npm run build:ts
-npm run build:admin
 npm run build:widgets
 ```
 
 ## Release process
 
-The root adapter package and the private Admin and VIS workspaces use fixed Lerna versioning. Keep the versions in `package.json`,
-`src-admin/package.json`, `src-widgets/package.json`, `io-package.json`, and `lerna.json` synchronized.
+The root adapter package and the private VIS workspace use fixed Lerna versioning. Keep the versions in `package.json`,
+`src-widgets/package.json`, `io-package.json`, and `lerna.json` synchronized.
 
 Releases must be prepared from a clean and current `main` branch. First run a dry run with the appropriate semantic version bump:
 

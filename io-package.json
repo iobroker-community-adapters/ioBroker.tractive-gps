@@ -159,7 +159,7 @@
     "messagebox": true,
     "stopBeforeUpdate": true,
     "adminUI": {
-      "config": "materialize"
+      "config": "json"
     },
     "visWidgets": {
       "tractiveGpsWidgets": {
