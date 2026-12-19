@@ -269,8 +269,7 @@ describe('data aggregation migration', () => {
             getPet: () => Promise.resolve({ success: false, error: 'not called' }),
             getImage: () => Promise.resolve({ success: false, error: 'not called' }),
             getAllTrackers: () => Promise.resolve({ success: true, data: [{ _id: 'tracker-1' }] }),
-            getTracker: () =>
-                Promise.resolve({ success: true, data: { _id: 'tracker-1', state: 'NO_SUBSCRIPTION' } }),
+            getTracker: () => Promise.resolve({ success: true, data: { _id: 'tracker-1', state: 'NO_SUBSCRIPTION' } }),
             getTrackerLocation,
             getTrackerHardware: () => Promise.resolve({ success: true, data: { battery_level: 80 } }),
         };
