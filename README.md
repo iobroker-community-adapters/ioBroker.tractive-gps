@@ -265,7 +265,7 @@ Originally created by [xXBJXx](https://github.com/xXBJXx) and maintained by the 
 
 ## License
 
-Copyright (c) 2023-2026 ioBroker Community Developers <iobroker-community-adapters@gmx.de>  
+Copyright (c) 2023-2027 ioBroker Community Developers <iobroker-community-adapters@gmx.de>  
 Copyright (c) 2023 xXBJXx <issi.dev.iobroker@gmail.com>
 
 MIT License. See [LICENSE](LICENSE).
